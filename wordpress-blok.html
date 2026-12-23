@@ -1,0 +1,458 @@
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+ .ena {
+  /* Layout: smalle kolom, één brede duindoorsnede als blikvanger, verder rustig */
+  --mist: #f2f8fc;      /* achtergrond: zomerlucht */
+  --paper: #ffffff;     /* kaarten */
+  --ink: #16384a;       /* tekst: diepe zee */
+  --sea: #3b6c88;       /* secundaire tekst, zee */
+  --deep: #1d6f9b;      /* zeeblauw vlak */
+  --sun: #f5b041;       /* zon, alleen als vlak */
+  --marram: #c8661a;    /* accent: warm zonsondergang-oranje */
+  --line: #d6e5ee;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+.ena, .ena * { box-sizing: border-box; }
+
+.ena {
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.ena a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--marram); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+.ena h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.08; margin: 0; }
+
+/* Hero */
+.ena header { padding: 28px 0 8px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 20px; }
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.35rem; text-decoration: none; color: var(--ink); letter-spacing: -0.01em; }
+.brand span { color: var(--marram); }
+.topcta { font-weight: 600; color: var(--deep); text-decoration: none; }
+.topcta:hover { text-decoration: underline; }
+.sunchip { display: inline-block; background: var(--sun); color: var(--ink); padding: 4px 10px; border-radius: 999px; margin-right: 8px; letter-spacing: .04em; }
+.place { font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; color: var(--sea); }
+.ena h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); font-weight: 800; letter-spacing: -0.02em; margin-top: 10px; }
+h1 em { font-style: normal; color: var(--marram); }
+.lede { max-width: 58ch; font-size: 1.2rem; color: var(--sea); margin: 18px 0 0; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px; border-radius: 999px; text-decoration: none; font-weight: 600;
+  border: 1.5px solid var(--ink); transition: background .15s, color .15s;
+}
+.from { align-self: center; font-weight: 600; color: var(--marram); }
+.btn.primary { background: var(--deep); border-color: var(--deep); color: #fff; }
+.btn:hover { background: var(--marram); border-color: var(--marram); color: var(--paper); }
+
+/* Duindoorsnede */
+.section-dune { margin-top: 40px; }
+.dune svg { display: block; width: 100%; height: auto; }
+.dune-caption { display: flex; justify-content: space-between; gap: 12px; font-size: .85rem; color: var(--sea); padding-top: 6px; flex-wrap: wrap; }
+
+/* Secties */
+.ena section { padding: 56px 0 0; }
+.ena h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); font-weight: 700; margin-bottom: 18px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+
+.hero-photo { margin: 36px 0 0; }
+.hero-photo img { display: block; object-position: center 60%; width: 100%; height: clamp(240px, 46vw, 460px); object-fit: cover; border-radius: 14px; }
+.intro { max-width: 60ch; color: var(--sea); margin: -6px 0 20px; }
+.shot { all: unset; cursor: zoom-in; display: block; border-radius: 10px; overflow: hidden; background: var(--line); }
+.shot:focus-visible { outline: 3px solid var(--marram); outline-offset: 3px; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.shot:hover img { transform: scale(1.03); }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 250px; gap: 12px; }
+.gallery .wide { grid-column: span 2; }
+.beach { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; gap: 12px; }
+@media (max-width: 700px) {
+  .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; }
+  .beach { grid-template-columns: 1fr 1fr 1fr; grid-auto-rows: 130px; }
+}
+dialog { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1200px); }
+dialog::backdrop { background: rgba(20, 30, 36, .88); }
+dialog img { display: block; max-width: 100%; max-height: 80vh; border-radius: 10px; margin: 0 auto; }
+#lb-cap { color: #eef1ee; text-align: center; margin: 12px 0 8px; }
+#lb-close { display: block; margin: 0 auto; font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 999px; border: 1.5px solid #eef1ee; background: transparent; color: #eef1ee; cursor: pointer; }
+
+/* Indeling */
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.facts li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.facts b { font-family: var(--display); font-weight: 700; }
+@media (max-width: 480px) { .facts li { grid-template-columns: 1fr; gap: 2px; } }
+
+.fac { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.fac li { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 2px; }
+.fac b { font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.fac span { color: var(--sea); font-size: .95rem; }
+.more { margin: 16px 0 0; font-weight: 600; }
+.more a { color: var(--marram); }
+
+.feel-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; align-items: start; }
+.feel-text p { margin: 0 0 14px; max-width: 60ch; }
+.feel-text p:first-child { font-size: 1.2rem; font-family: var(--display); font-weight: 500; line-height: 1.4; }
+.feel-list { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--marram); }
+.feel-list li { padding: 8px 0 8px 18px; color: var(--sea); }
+@media (max-width: 700px) { .feel-grid { grid-template-columns: 1fr; gap: 16px; } }
+
+/* Seizoen / kalender */
+.cal-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 8px 0 16px; }
+.years { display: flex; gap: 8px; }
+.years button { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.years button[aria-selected="true"] { background: var(--deep); border-color: var(--deep); color: #fff; }
+.cal-legend { list-style: none; display: flex; gap: 16px; margin: 0; padding: 0; font-size: .9rem; color: var(--sea); }
+.cal-legend li { display: flex; align-items: center; gap: 6px; }
+.sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid var(--line); }
+.sw.free { background: var(--paper); }
+.sw.booked { background: #cfdbe2; border-color: #cfdbe2; }
+.sw.pick { background: var(--marram); border-color: var(--marram); }
+.cal { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.month { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.month h3 { font-size: 1.05rem; margin: 0 0 10px; text-transform: capitalize; }
+.grid7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.dow { font-size: .7rem; text-align: center; color: var(--sea); font-weight: 600; padding-bottom: 4px; }
+.day { all: unset; box-sizing: border-box; text-align: center; font-size: .85rem; padding: 7px 0; border-radius: 6px; font-variant-numeric: tabular-nums; cursor: pointer; border: 1px solid transparent; }
+.day.free:hover { border-color: var(--marram); }
+.day:focus-visible { outline: 2px solid var(--marram); outline-offset: 1px; }
+.day.booked { background: #e4ebef; color: #8a9ba5; text-decoration: line-through; cursor: default; }
+.day.past { color: #a9b4b8; cursor: default; }
+.day.pick { background: var(--marram); color: var(--paper); text-decoration: none; }
+.day.pick-end { background: var(--marram); color: var(--paper); text-decoration: none; border-radius: 6px 50% 50% 6px; }
+.ena-unused .day.booked, .ena-unused .day.past { cursor: pointer; }
+.ena-unused .day.dirty { box-shadow: inset 0 0 0 2px var(--marram); }
+.pickbox { margin-top: 20px; background: var(--paper); border: 1.5px solid var(--marram); border-radius: 12px; padding: 20px; }
+.pickbox p { margin: 0 0 14px; }
+#pick-text { font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+.pick-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn.ghost { border-color: transparent; background: transparent; font: inherit; font-weight: 600; cursor: pointer; color: var(--sea); }
+.pick-note { font-size: .85rem; color: var(--sea); margin: 14px 0 0 !important; }
+.admin { background: #fff4e2; border: 1.5px solid var(--marram); border-radius: 12px; padding: 18px 20px; margin: 0 0 20px; }
+.admin-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.admin-head strong { font-family: var(--display); font-size: 1.2rem; }
+.admin-status { font-weight: 600; color: var(--sea); }
+.admin-help { margin: 8px 0 12px; font-size: .95rem; }
+.admin-tools, .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-actions { margin-top: 12px; }
+.tool { font: inherit; font-size: .9rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--marram); background: transparent; color: var(--ink); cursor: pointer; }
+.tool.is-on { background: var(--marram); color: var(--paper); }
+button.btn { font: inherit; font-weight: 600; cursor: pointer; background: transparent; color: var(--ink); }
+button.btn.primary { background: var(--deep); border-color: var(--deep); color: #fff; }
+button.btn:disabled { opacity: .45; cursor: default; }
+
+.card { background: var(--paper); border-radius: 12px; padding: 24px; border: 1px solid var(--line); }
+.card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.card p { margin: 0; }
+.card .price { font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1.1; margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
+.card .price small { font-family: var(--body); font-weight: 500; font-size: .95rem; color: var(--sea); }
+
+/* Contact */
+.contact { margin-top: 56px; background: var(--deep); color: var(--paper); border-radius: 16px; padding: 40px 32px; }
+.contact h2 { color: var(--paper); }
+.contact p { color: #e3f1f9; max-width: 56ch; margin: 0 0 24px; }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.way { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); border-radius: 12px; padding: 18px; text-decoration: none; display: block; transition: border-color .15s; }
+.way:hover { border-color: var(--sun); background: rgba(255,255,255,.16); }
+.way span { display: block; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sun); font-weight: 600; }
+.way strong { display: block; font-family: var(--display); font-size: 1.15rem; margin-top: 4px; word-break: break-word; }
+
+.ena footer { padding: 32px 0 48px; font-size: .85rem; color: var(--sea); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wave { animation: drift 9s ease-in-out infinite alternate; }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-14px); } }
+}
+
+.ena { max-width: none; } .ena .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; } .ena img { height: auto; } .ena .shot img, .ena .hero-photo img { height: 100%; } .ena .hero-photo img { height: clamp(240px, 46vw, 460px); } .ena p { margin-top: 0; }
+.ena .facts-line { margin-top: 20px; font-weight: 600; color: var(--sea); }
+</style>
+<div class="ena">
+
+
+<div class="topbar wrap"><a class="brand" href="./">Even naar <span>Ameland</span></a><a class="topcta" href="#kalender">Beschikbaarheid</a></div>
+<header class="wrap">
+  <div class="place"><span class="sunchip">Zin in Ameland?</span> Camping Duinoord · Nes</div>
+  <h1>Knus chalet, <em>100 meter</em> van het strand</h1>
+  <p class="lede">Voor wie Ameland in z'n hart heeft. Een eenvoudig, knus chalet achter de duinen van Nes, aan de Noordzeekant. Geen poespas, wel wind, zout op je lippen en het strand op loopafstand.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="#contact">Vraag beschikbaarheid aan</a>
+    <a class="btn" href="#indeling">Bekijk het chalet</a>
+    <span class="from">Vanaf € 450 per week</span>
+  </div>
+  <figure class="hero-photo">
+    <img src="https://raw.githubusercontent.com/OnclyChoice/evennaarameland/main/img/duinen.jpg" alt="Duin met zandribbels en helmgras bij Nes" width="960" height="720">
+  </figure>
+</header>
+
+<p class="wrap facts-line">Op 100 meter van het Noordzeestrand · achter de duinen · Camping Duinoord, Nes</p>
+
+<main class="wrap">
+
+  <section aria-labelledby="gevoel-kop" class="feel">
+    <h2 id="gevoel-kop">Voor echte eilandliefhebbers</h2>
+    <div class="feel-grid">
+      <div class="feel-text">
+        <p>Het begint al op de boot. Holwerd verdwijnt achter je, het wad ligt glad of grijs, en ergens halverwege zak je in het eilandtempo.</p>
+        <p>Dit chalet is er voor mensen die daarvoor komen. Je stapt 's ochtends op de fiets, waait uit op het strand en zoekt na een storm naar schelpen en zeeklitten. 's Avonds is het stil en zie je de sterren boven de duinen.</p>
+        <p>Het is geen luxe resort, maar een fijne, eenvoudige uitvalsbasis om Ameland echt te beleven.</p>
+      </div>
+      <ul class="feel-list">
+        <li>Uitwaaien op het brede Noordzeestrand</li>
+        <li>Fietsen door de duinen naar Buren, Ballum en Hollum</li>
+        <li>Het wad aan de ene kant, de Noordzee aan de andere</li>
+        <li>Rust, ruimte en donkere nachten</li>
+        <li>Het dorp Nes met z'n winkeltjes en terrassen op een paar minuten fietsen</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="fotos">
+    <h2 id="fotos">Even rondkijken</h2>
+    <div class="gallery">
+      <button class="shot wide" data-cap="Het chalet met afgeschermd terras, de duinen erachter"><img src="https://raw.githubusercontent.com/OnclyChoice/evennaarameland/main/img/buiten.jpg" alt="Buitenkant van het chalet met afgeschermd terras en plantenbakken" loading="lazy"></button>
+      <button class="shot" data-cap="Keuken met gasfornuis, koelkast en koffiezetapparaat"><img src="https://raw.githubusercontent.com/OnclyChoice/evennaarameland/main/img/keuken.jpg" alt="Keuken met gasfornuis en koelkast" loading="lazy"></button>
+      <button class="shot wide" data-cap="Woonkamer met loungebank en veel licht"><img src="https://raw.githubusercontent.com/OnclyChoice/evennaarameland/main/img/woonkamer.jpg" alt="Woonkamer met grijze loungebank voor grote ramen" loading="lazy"></button>
+      <button class="shot" data-cap="Eethoek"><img src="https://raw.githubusercontent.com/OnclyChoice/evennaarameland/main/img/zithoek.jpg" alt="Eethoek met houten tafel en bank" loading="lazy"></button>
+      <button class="shot" data-cap="Slaapkamer met tweepersoonsbed"><img src="https://raw.githubusercontent.com/OnclyChoice/evennaarameland/main/img/slaapkamer.jpg" alt="Slaapkamer met tweepersoonsbed en sterrenrolgordijn" loading="lazy"></button>
+      <button class="shot" data-cap="Badkamer met douche, wastafel en toilet"><img src="https://raw.githubusercontent.com/OnclyChoice/evennaarameland/main/img/badkamer.jpg" alt="Badkamer met wastafel, toilet en douchecabine" loading="lazy"></button>
+      <button class="shot" data-cap="Het Noordzeestrand na een storm, vol schelpen en zeeklitten"><img src="https://raw.githubusercontent.com/OnclyChoice/evennaarameland/main/img/strand.jpg" alt="Noordzeestrand vol schelpen en zeeklitten" loading="lazy"></button>
+    </div>
+  </section>
+
+  <section id="indeling" aria-labelledby="indeling-kop">
+    <h2 id="indeling-kop">Wat je krijgt</h2>
+    <ul class="facts">
+      <li><b>Personen</b><span>Ideaal voor 2 personen</span></li>
+      <li><b>Slaapkamer</b><span>1 slaapkamer met een tweepersoonsbed</span></li>
+      <li><b>Woonkamer</b><span>Met een extra tweepersoons slaapbank, handig als er een logé blijft slapen</span></li>
+      <li><b>Keuken</b><span>Eigen keuken om zelf te koken</span></li>
+      <li><b>Sanitair</b><span>Eigen douche en toilet</span></li>
+      <li><b>Ligging</b><span>Camping Duinoord in Nes, achter de duinen, 100 meter van het Noordzeestrand</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="strand-kop">
+    <h2 id="strand-kop">Honderd meter verderop</h2>
+    <p class="intro">Over het duin en je staat op het brede Noordzeestrand. Na een flinke storm ligt het vol schelpen en zeeklitten.</p>
+    <div class="beach">
+      <button class="shot" data-cap="Zeeklitten op het strand"><img src="https://raw.githubusercontent.com/OnclyChoice/evennaarameland/main/img/zeeegels.jpg" alt="Tientallen witte zeeklitten op het natte zand" loading="lazy"></button>
+      <button class="shot" data-cap="Een slangster in het natte zand"><img src="https://raw.githubusercontent.com/OnclyChoice/evennaarameland/main/img/zeester.jpg" alt="Slangster op het zand" loading="lazy"></button>
+      <button class="shot" data-cap="Schelp in het stuivende zand"><img src="https://raw.githubusercontent.com/OnclyChoice/evennaarameland/main/img/schelp.jpg" alt="Schelp op een zandpootje op het strand" loading="lazy"></button>
+    </div>
+  </section>
+
+  <section aria-labelledby="camping-kop">
+    <h2 id="camping-kop">Op de camping</h2>
+    <p class="intro">Camping Duinoord heeft alles wat je nodig hebt dicht bij huis.</p>
+    <ul class="fac">
+      <li><b>Supermarkt</b><span>Boodschappen doen op de camping zelf</span></li>
+      <li><b>Eten &amp; drinken</b><span>Terras, bar en kantine</span></li>
+      <li><b>Fietsverhuur</b><span>Huur een fiets en ontdek het eiland</span></li>
+      <li><b>Sport &amp; spelen</b><span>Ruimte om te sporten en te spelen</span></li>
+      <li><b>Animatie</b><span>Activiteiten voor kinderen in de schoolvakanties</span></li>
+    </ul>
+    <p class="more"><a href="https://www.campingduinoordameland.nl/faciliteiten">Alle faciliteiten op de site van Camping Duinoord</a></p>
+  </section>
+
+  <section id="kalender" aria-labelledby="seizoen">
+    <h2 id="seizoen">Wanneer is het chalet vrij?</h2>
+    <p class="intro">Het chalet is te huur van 1 april tot en met 31 oktober, voor een weekend, een midweek of een hele week. Hieronder zie je welke dagen nog vrij zijn. Klik op je aankomstdag en daarna op je vertrekdag, dan kun je meteen een aanvraag sturen.</p>
+
+    <div class="cal-bar">
+      <div class="years" role="tablist" aria-label="Seizoen"></div>
+      <ul class="cal-legend">
+        <li><i class="sw free"></i>Vrij</li>
+        <li><i class="sw booked"></i>Bezet</li>
+        <li><i class="sw pick"></i>Jouw keuze</li>
+      </ul>
+    </div>
+    <div id="cal" class="cal"></div>
+
+    <div id="pick" class="pickbox" hidden>
+      <p id="pick-text"></p>
+      <div class="pick-actions">
+        <a id="pick-wa" class="btn primary" href="#">Aanvragen via WhatsApp</a>
+        <a id="pick-mail" class="btn" href="#">Aanvragen per mail</a>
+        <button type="button" id="pick-clear" class="btn ghost">Opnieuw kiezen</button>
+      </div>
+      <p class="pick-note">Lukt de knop niet? App of mail dan naar 06 21 67 57 76 of elske.doff@gmail.com.</p>
+    </div>
+
+    <div class="cols" style="margin-top:28px">
+      <div class="card">
+        <h3>Prijs</h3>
+        <p class="price"><small>vanaf</small> €&nbsp;450 <small>per week</small></p>
+        <p>Een weekend of midweek kan ook. De precieze prijs hangt af van de periode en is bijvoorbeeld anders in de schoolvakanties. Stuur even je gewenste data, dan krijg je snel een prijs.</p>
+      </div>
+      <div class="card">
+        <h3>Reserveren</h3>
+        <p>Je boekt rechtstreeks bij ons, zonder tussenpartij. Kies je data in de kalender of app, bel of mail, dan stemmen we het samen af.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-kop">
+    <h2 id="contact-kop">Kom je naar het eiland?</h2>
+    <p>Neem contact op met Elske Doff en laat weten welke data je in gedachten hebt. Dan hoor je zo snel mogelijk of het chalet vrij is en wat het kost.</p>
+    <div class="ways">
+      <a class="way" href="https://wa.me/31621675776"><span>WhatsApp</span><strong>06 21 67 57 76</strong></a>
+      <a class="way" href="tel:+31621675776"><span>Bellen</span><strong>06 21 67 57 76</strong></a>
+      <a class="way" href="mailto:elske.doff@gmail.com"><span>Mailen</span><strong>elske.doff@gmail.com</strong></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap"><strong>Even naar Ameland</strong>. Chalet op Camping Duinoord, Nes, Ameland. Voor wie het eiland mist zodra de boot vertrekt.</footer>
+
+<dialog id="lb" aria-label="Foto vergroot">
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+  <button id="lb-close" type="button">Sluiten</button>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('lb'), i=document.getElementById('lb-img'), c=document.getElementById('lb-cap');
+  document.querySelectorAll('.shot').forEach(function(b){
+    b.addEventListener('click',function(){
+      var im=b.querySelector('img'); i.src=im.src; i.alt=im.alt; c.textContent=b.dataset.cap||'';
+      if(d.showModal){d.showModal();}
+    });
+  });
+  document.getElementById('lb-close').addEventListener('click',function(){d.close();});
+  d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+})();
+</script>
+
+</div>
+<script>
+/* Beschikbaarheidskalender Even naar Ameland.
+   Bezette periodes staan in beschikbaarheid.json:
+   {"bezet":[{"aankomst":"2027-07-10","vertrek":"2027-07-17"}]}
+   De nachten van aankomst tot de vertrekdag zijn bezet; op de vertrekdag kan een nieuwe gast aankomen. */
+(function(){
+  var MONTHS=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  var DOW=['ma','di','wo','do','vr','za','zo'];
+  var DOWLONG=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+  var PHONE='31621675776', MAIL='elske.doff@gmail.com';
+
+  var booked=new Set();
+  var today=new Date(); today.setHours(0,0,0,0);
+  var baseYear=today.getMonth()>=10 ? today.getFullYear()+1 : today.getFullYear();
+  var years=[baseYear, baseYear+1], year=years[0];
+  var arrive=null, depart=null;
+  var cal=document.getElementById('cal'), yearsEl=document.querySelector('.years');
+
+  function key(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function parse(k){ var p=k.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+  function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+  function nice(d){ return DOWLONG[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear(); }
+  function inSeason(d){ return d.getMonth()>=3 && d.getMonth()<=9; }
+
+  function renderYears(){
+    yearsEl.innerHTML='';
+    years.forEach(function(y){
+      var b=document.createElement('button');
+      b.type='button'; b.setAttribute('role','tab'); b.textContent='Seizoen '+y;
+      b.setAttribute('aria-selected', y===year ? 'true':'false');
+      b.addEventListener('click',function(){ year=y; renderYears(); render(); });
+      yearsEl.appendChild(b);
+    });
+  }
+
+  function render(){
+    cal.innerHTML='';
+    for(var m=3;m<=9;m++){
+      var box=document.createElement('div'); box.className='month';
+      var h=document.createElement('h3'); h.textContent=MONTHS[m]+' '+year; box.appendChild(h);
+      var g=document.createElement('div'); g.className='grid7';
+      DOW.forEach(function(d){ var e=document.createElement('div'); e.className='dow'; e.textContent=d; g.appendChild(e); });
+      var off=(new Date(year,m,1).getDay()+6)%7;
+      for(var i=0;i<off;i++) g.appendChild(document.createElement('span'));
+      var days=new Date(year,m+1,0).getDate();
+      for(var n=1;n<=days;n++){
+        var d=new Date(year,m,n), k=key(d);
+        var b=document.createElement('button'); b.type='button'; b.className='day'; b.textContent=n; b.dataset.k=k;
+        var past=d<today, isB=booked.has(k);
+        b.classList.add(isB?'booked':past?'past':'free');
+        if(arrive){
+          if(depart){ if(d>=arrive && d<depart) b.classList.add('pick'); if(+d===+depart) b.classList.add('pick-end'); }
+          else if(+d===+arrive) b.classList.add('pick');
+        }
+        b.setAttribute('aria-label', nice(d)+(isB?', bezet':past?', voorbij':', vrij'));
+        g.appendChild(b);
+      }
+      box.appendChild(g); cal.appendChild(box);
+    }
+  }
+
+  function nightsFree(a,b){ for(var d=new Date(a); d<b; d=addDays(d,1)){ if(booked.has(key(d))||!inSeason(d)) return false; } return true; }
+  cal.addEventListener('click',function(e){
+    var b=e.target.closest('.day'); if(!b) return;
+    var d=parse(b.dataset.k);
+    if(d<today) return;
+    if(!arrive || depart || d<=arrive){
+      if(booked.has(key(d))) return;
+      arrive=d; depart=null;
+    } else {
+      if(!nightsFree(arrive,d)){ showMsg('Niet alle nachten in deze periode zijn vrij. Kies een andere vertrekdag of aankomstdag.'); render(); return; }
+      depart=d;
+    }
+    render(); updatePick();
+  });
+
+  function showMsg(msg){
+    document.getElementById('pick').hidden=false;
+    document.getElementById('pick-text').textContent=msg;
+    document.getElementById('pick-wa').hidden=true; document.getElementById('pick-mail').hidden=true;
+  }
+  function updatePick(){
+    var box=document.getElementById('pick');
+    if(!arrive){ box.hidden=true; return; }
+    if(!depart){ showMsg('Aankomst '+nice(arrive)+'. Klik nu op je vertrekdag.'); return; }
+    var n=Math.round((depart-arrive)/864e5);
+    document.getElementById('pick-text').textContent='Aankomst '+nice(arrive)+', vertrek '+nice(depart)+' ('+n+(n===1?' nacht':' nachten')+')';
+    var msg='Hoi Elske, ik heb interesse in het chalet op Camping Duinoord. Is het vrij van '+nice(arrive)+' tot '+nice(depart)+' ('+n+' nachten)? Wat is de prijs voor deze periode?';
+    var wa=document.getElementById('pick-wa'), ml=document.getElementById('pick-mail');
+    wa.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+    ml.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Aanvraag chalet Ameland')+'&body='+encodeURIComponent(msg);
+    wa.hidden=false; ml.hidden=false; box.hidden=false;
+  }
+  document.getElementById('pick-clear').addEventListener('click',function(){ arrive=null; depart=null; render(); updatePick(); });
+
+  renderYears(); render();
+  function addRange(a,v){ for(var d=new Date(a); d<v; d=addDays(d,1)) booked.add(key(d)); }
+  function loadBooked(){
+  // 1) Bezette periodes uit een gewone tekstregel in WordPress: "Bezet: 1-4-2027 t/m 14-4-2027, 12-6-2027 t/m 26-6-2027"
+  var src=null;
+  document.querySelectorAll('p, li, div').forEach(function(el){
+    if(src || el.closest('.ena')) return;
+    var t=(el.textContent||'').trim();
+    if(/^bezet\s*:/i.test(t) && el.children.length<=3) src=el;
+  });
+  if(src){
+    var txt=src.textContent.replace(/^\s*bezet\s*:/i,'');
+    var re=/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})\s*(?:t\/m|tm|tot en met|-|–|tot)\s*(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/gi, m;
+    function y(v){ v=+v; return v<100?2000+v:v; }
+    while((m=re.exec(txt))){
+      var a=new Date(y(m[3]),+m[2]-1,+m[1]), b=new Date(y(m[6]),+m[5]-1,+m[4]);
+      if(b<a){ var t2=a; a=b; b=t2; }
+      addRange(a, addDays(b,1));
+    }
+    src.style.display='none';
+    render();
+  } else {
+    // 2) Anders: de lijst die Claude bijhoudt
+    fetch('https://raw.githubusercontent.com/OnclyChoice/evennaarameland/main/beschikbaarheid.json?t='+Date.now()).then(function(r){ return r.json(); }).then(function(data){
+      (data.bezet||[]).forEach(function(p){ if(p.aankomst&&p.vertrek) addRange(parse(p.aankomst), parse(p.vertrek)); });
+      render();
+    }).catch(function(){});
+  }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',loadBooked); else loadBooked();
+})();
+</script>

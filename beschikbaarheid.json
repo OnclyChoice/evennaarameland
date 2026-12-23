@@ -1,4 +1,7 @@
 {
   "uitleg": "Zet hier bezette periodes. aankomst = eerste nacht, vertrek = vertrekdag (die dag is weer vrij voor de volgende gast).",
-  "bezet": []
+  "bezet": [
+    {"aankomst": "2027-04-01", "vertrek": "2027-04-15"},
+    {"aankomst": "2027-06-12", "vertrek": "2027-06-27"}
+  ]
 }

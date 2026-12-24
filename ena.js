@@ -148,3 +148,14 @@
     if(cnt) cnt.textContent='1 / '+n;
   });
 })();
+
+/* Contactformulier als pop-up */
+(function(){
+  var d=document.getElementById('aanvraag'); if(!d) return;
+  function open(e){ if(e) e.preventDefault(); if(d.showModal) d.showModal(); else d.setAttribute('open',''); }
+  function close(){ if(d.close) d.close(); else d.removeAttribute('open'); }
+  document.querySelectorAll('[data-open-form]').forEach(function(b){ b.addEventListener('click',open); });
+  d.querySelectorAll('[data-close-form]').forEach(function(b){ b.addEventListener('click',close); });
+  d.addEventListener('click',function(e){ if(e.target===d) close(); });
+  if(location.hash==='#aanvraag') open();
+})();

@@ -203,3 +203,13 @@
   var s=f.querySelector('input[type="submit"]'); if(s) s.value='Plaats je review';
   var n=f.querySelector('.comment-notes'); if(n) n.textContent='Je e-mailadres wordt niet getoond. Je review verschijnt na goedkeuring.';
 })();
+
+/* Reviewformulier inklappen achter een knop */
+(function(){
+  var r=document.querySelector('.ena-reviews .comment-respond'); if(!r) return;
+  if(location.hash.indexOf('comment')===1 || location.hash==='#respond') return;
+  r.classList.add('is-dicht');
+  var b=document.createElement('button'); b.type='button'; b.className='btn review-open'; b.textContent='Schrijf een review →';
+  r.parentNode.insertBefore(b,r);
+  b.addEventListener('click',function(){ r.classList.remove('is-dicht'); b.remove(); var t=r.querySelector('#comment'); if(t) t.focus(); });
+})();

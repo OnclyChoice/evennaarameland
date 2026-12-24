@@ -193,3 +193,13 @@
   };
   var s=document.createElement('script'); s.type='application/ld+json'; s.text=JSON.stringify(data); document.head.appendChild(s);
 })();
+
+/* Teksten van het reviewformulier */
+(function(){
+  var f=document.querySelector('.ena-reviews .comment-form'); if(!f) return;
+  var t=document.getElementById('reply-title'); if(t && t.firstChild) t.firstChild.nodeValue='Schrijf een review ';
+  var l=f.querySelector('label[for="comment"]'); if(l) l.textContent='Je ervaring';
+  var ta=f.querySelector('#comment'); if(ta) ta.placeholder='Hoe was je verblijf in het chalet?';
+  var s=f.querySelector('input[type="submit"]'); if(s) s.value='Plaats je review';
+  var n=f.querySelector('.comment-notes'); if(n) n.textContent='Je e-mailadres wordt niet getoond. Je review verschijnt na goedkeuring.';
+})();

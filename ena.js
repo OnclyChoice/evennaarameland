@@ -20,7 +20,7 @@
   var MONTHS=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
   var DOW=['ma','di','wo','do','vr','za','zo'];
   var DOWLONG=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
-  var PHONE='31621675776', MAIL='elske.doff@gmail.com';
+  var PHONE='31621675776', MAIL='elske@evennaarameland.nl';
 
   var booked=new Set();
   var today=new Date(); today.setHours(0,0,0,0);
@@ -183,7 +183,7 @@
     "image":[U+"chalet-huren-ameland-camping-duinoord.jpg",U+"chalet-ameland-woonkamer.jpg",U+"zonsondergang-strand-nes-ameland.jpg"],
     "address":{"@type":"PostalAddress","addressLocality":"Nes","addressRegion":"Ameland, Friesland","addressCountry":"NL"},
     "telephone":"+31621675776",
-    "email":"elske.doff@gmail.com",
+    "email":"elske@evennaarameland.nl",
     "containsPlace":{"@type":"Accommodation","additionalType":"https://schema.org/House","numberOfBedrooms":1,"numberOfBathroomsTotal":1,
       "amenityFeature":[
         {"@type":"LocationFeatureSpecification","name":"Wifi","value":true},

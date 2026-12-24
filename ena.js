@@ -135,3 +135,16 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',loadBooked); else loadBooked();
 })();
+
+/* Foto-slider */
+(function(){
+  document.querySelectorAll('.ena .slider').forEach(function(sl){
+    var track=sl.querySelector('.slides'), n=track.children.length, cnt=sl.querySelector('.sl-count');
+    function idx(){ return Math.round(track.scrollLeft/track.clientWidth); }
+    function go(i){ i=(i+n)%n; track.scrollTo({left:i*track.clientWidth,behavior:'smooth'}); }
+    sl.querySelector('.sl-prev').addEventListener('click',function(){ go(idx()-1); });
+    sl.querySelector('.sl-next').addEventListener('click',function(){ go(idx()+1); });
+    track.addEventListener('scroll',function(){ if(cnt) cnt.textContent=(idx()+1)+' / '+n; },{passive:true});
+    if(cnt) cnt.textContent='1 / '+n;
+  });
+})();

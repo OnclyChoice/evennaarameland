@@ -1,5 +1,6 @@
 (function(){
   var d=document.getElementById('lb'), i=document.getElementById('lb-img'), c=document.getElementById('lb-cap');
+  if(!d) return;
   document.querySelectorAll('.shot').forEach(function(b){
     b.addEventListener('click',function(){
       var im=b.querySelector('img'); i.src=im.src; i.alt=im.alt; c.textContent=b.dataset.cap||'';
@@ -15,6 +16,7 @@
    {"bezet":[{"aankomst":"2027-07-10","vertrek":"2027-07-17"}]}
    De nachten van aankomst tot de vertrekdag zijn bezet; op de vertrekdag kan een nieuwe gast aankomen. */
 (function(){
+  if(!document.getElementById('cal')) return;
   var MONTHS=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
   var DOW=['ma','di','wo','do','vr','za','zo'];
   var DOWLONG=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];

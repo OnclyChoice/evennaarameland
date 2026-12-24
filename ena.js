@@ -168,3 +168,28 @@
   d.addEventListener('click',function(e){ if(e.target===d) close(); });
   if(location.hash==='#aanvraag') open();
 })();
+
+/* Gestructureerde gegevens voor zoekmachines */
+(function(){
+  var U='https://evennaarameland.nl/wp-content/uploads/2026/12/';
+  var data={
+    "@context":"https://schema.org",
+    "@type":"VacationRental",
+    "name":"Even naar Ameland – knus chalet op Camping Duinoord",
+    "description":"Knus chalet voor 2 personen (plus logé op de slaapbank) op Camping Duinoord in Nes, Ameland. Achter de duinen aan de Noordzeekant, 100 meter van het strand. Te huur per weekend, midweek of week van 1 april t/m 31 oktober.",
+    "url":"https://evennaarameland.nl/",
+    "image":[U+"chalet-huren-ameland-camping-duinoord.jpg",U+"chalet-ameland-woonkamer.jpg",U+"zonsondergang-strand-nes-ameland.jpg"],
+    "address":{"@type":"PostalAddress","addressLocality":"Nes","addressRegion":"Ameland, Friesland","addressCountry":"NL"},
+    "telephone":"+31621675776",
+    "email":"elske.doff@gmail.com",
+    "containsPlace":{"@type":"Accommodation","additionalType":"https://schema.org/House","numberOfBedrooms":1,"numberOfBathroomsTotal":1,"occupancy":{"@type":"QuantitativeValue","maxValue":4},
+      "amenityFeature":[
+        {"@type":"LocationFeatureSpecification","name":"Wifi","value":true},
+        {"@type":"LocationFeatureSpecification","name":"Smart-tv","value":true},
+        {"@type":"LocationFeatureSpecification","name":"Eigen keuken","value":true},
+        {"@type":"LocationFeatureSpecification","name":"Eigen douche en toilet","value":true},
+        {"@type":"LocationFeatureSpecification","name":"Terras","value":true}]},
+    "priceRange":"Vanaf € 450 per week"
+  };
+  var s=document.createElement('script'); s.type='application/ld+json'; s.text=JSON.stringify(data); document.head.appendChild(s);
+})();

@@ -182,7 +182,7 @@
     "address":{"@type":"PostalAddress","addressLocality":"Nes","addressRegion":"Ameland, Friesland","addressCountry":"NL"},
     "telephone":"+31621675776",
     "email":"elske.doff@gmail.com",
-    "containsPlace":{"@type":"Accommodation","additionalType":"https://schema.org/House","numberOfBedrooms":1,"numberOfBathroomsTotal":1,"occupancy":{"@type":"QuantitativeValue","maxValue":4},
+    "containsPlace":{"@type":"Accommodation","additionalType":"https://schema.org/House","numberOfBedrooms":1,"numberOfBathroomsTotal":1,
       "amenityFeature":[
         {"@type":"LocationFeatureSpecification","name":"Wifi","value":true},
         {"@type":"LocationFeatureSpecification","name":"Smart-tv","value":true},

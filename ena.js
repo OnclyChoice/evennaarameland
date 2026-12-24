@@ -100,7 +100,9 @@
     var wa=document.getElementById('pick-wa'), ml=document.getElementById('pick-mail');
     wa.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
     ml.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Aanvraag chalet Ameland')+'&body='+encodeURIComponent(msg);
-    wa.hidden=false; ml.hidden=false; box.hidden=false;
+    box.hidden=true;
+    if(window.enaOpenForm) window.enaOpenForm({aankomst:key(arrive), vertrek:key(depart), tekst:'Aankomst '+nice(arrive)+', vertrek '+nice(depart)+' ('+n+(n===1?' nacht':' nachten')+')', wa:wa.href});
+    else { wa.hidden=false; ml.hidden=false; box.hidden=false; }
   }
   document.getElementById('pick-clear').addEventListener('click',function(){ arrive=null; depart=null; render(); updatePick(); });
 
@@ -153,6 +155,13 @@
 (function(){
   var d=document.getElementById('aanvraag'); if(!d) return;
   function open(e){ if(e) e.preventDefault(); if(d.showModal) d.showModal(); else d.setAttribute('open',''); }
+  window.enaOpenForm=function(o){
+    var f=d.querySelector('[name="aankomst"]'), t=d.querySelector('[name="vertrek"]');
+    if(f) f.value=o.aankomst; if(t) t.value=o.vertrek;
+    var box=d.querySelector('.fm-dates');
+    if(box){ box.hidden=false; box.querySelector('.fm-dates-text').textContent=o.tekst; var w=box.querySelector('a'); if(w) w.href=o.wa; }
+    open();
+  };
   function close(){ if(d.close) d.close(); else d.removeAttribute('open'); }
   document.querySelectorAll('[data-open-form]').forEach(function(b){ b.addEventListener('click',open); });
   d.querySelectorAll('[data-close-form]').forEach(function(b){ b.addEventListener('click',close); });
